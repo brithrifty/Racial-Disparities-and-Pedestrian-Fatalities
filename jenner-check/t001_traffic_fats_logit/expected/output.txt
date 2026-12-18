@@ -1,0 +1,1434 @@
+                                                   The Jenner System               05:44 Friday, December 18, 2026     1
+
+                                                The UNIVARIATE Procedure
+                                                     Variable:  age
+
+                                                        Moments
+
+                            N                         100    Sum Weights                100
+                            Mean                     44.7    Sum Observations          4470
+                            Std Deviation      23.2033174    Variance            538.393939
+                            Skewness           0.02844298    Kurtosis            -1.2147063
+                            Uncorrected SS         253110    Corrected SS             53301
+                            Coeff Variation    51.9089875    Std Error Mean      2.32033174
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     44.70000     Std Deviation           23.20332
+                                 Median   44.00000     Variance               538.39394
+                                 Mode     12.00000     Range                   79.00000
+                                                       Interquartile Range     40.50000
+
+                        Note: The mode displayed is the smallest of 20 modes with a count of 2.
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  19.26449    Pr > |t|    <.0001
+                                    Sign           M        50    Pr >= |M|   <.0001
+                                    Signed Rank    S      2525    Pr >= |S|   <.0001
+
+
+                                                Quantiles (Definition 5)
+ 
+                                                 Level         Quantile
+
+                                                 100% Max          84.0
+                                                 99%               83.5
+                                                 95%               81.0
+                                                 90%               77.5
+                                                 75% Q3            65.5
+                                                 50% Median        44.0
+                                                 25% Q1            25.0
+                                                 10%               13.5
+                                                 5%                 9.5
+                                                 1%                 5.5
+                                                 0% Min             5.0
+
+
+                                                  Extreme Observations
+ 
+                                          ----Lowest----        ----Highest---
+ 
+                                          Value      Obs        Value      Obs
+
+                                              5       80           81       92
+                                              6       37           82       49
+                                              7       74           83        6
+                                              8       31           83       86
+                                              9       68           84       43
+
+
+
+
+      Fitted Normal Distribution for age
+
+      Parameters for Normal Distribution
+
+Parameter   Symbol    Estimate
+---------   ------    --------
+Mean        Mu            44.7
+Std Dev     Sigma     23.20332
+
+      Goodness-of-Fit Tests for Normal Distribution
+
+Test                         Statistic   p Value             
+------------------  ----    ----------   -----------   ------
+Kolmogorov-Smirnov  D       0.07254974   Pr > D        >0.150
+Cramer-von Mises    W-Sq    0.16109706   Pr > W-Sq      0.018
+Anderson-Darling    A-Sq    1.16501405   Pr > A-Sq     <0.005
+
+      Quantiles for Normal Distribution
+
+            ------Quantile------  
+ Percent     Observed    Estimated
+     1.0      5.50000     -9.27899
+     5.0      9.50000      6.53394
+    10.0     13.50000     14.96375
+    25.0     25.00000     29.04960
+    50.0     44.00000     44.70000
+    75.0     65.50000     60.35040
+    90.0     77.50000     74.43625
+    95.0     81.00000     82.86606
+    99.0     83.50000     98.67899
+
+
+                                                   The Jenner System               05:44 Friday, December 18, 2026     2
+
+                                                  The MEANS Procedure
+
+                    Variable    Label                           Mean         Std Dev          Median
+                    --------------------------------------------------------------------------------
+                    age                                   44.7000000      23.2033174      44.0000000
+                    alc_res                               18.6451613      11.5529454      18.0000000
+                    spd_lim     Recorded Speed Limit      42.1134021      11.3613712      40.0000000
+                    trav_sp                               37.8947368      14.6152599      40.0000000
+                    --------------------------------------------------------------------------------
+
+
+                                                   The Jenner System               05:44 Friday, December 18, 2026     3
+
+                                                 The CONTENTS Procedure
+
+                         Data Set Name        WORK.TRAFFIC_FATS      Observations          100
+                         Member Type          DATA                   Variables             23
+                         Engine               PARQUET                Indexes               0
+                         Created              12/18/2026 05:44:26    Observation Length    184
+                         Last Modified        12/18/2026 05:44:26    Deleted Observations  0
+                         Protection                                  Compressed            NO
+                         Data Set Type                               Sorted                NO
+                         Label
+                         Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+Data Set Page Size  16384
+Max Obs per Page    88
+Filename            /tmp/work/r_d5681b38971d4767b61513ede334c212/work/85fa3814-4fc7-4cd7-9448-5fb0138d2682/traffic_fats.
+                    parquet
+Release Created     1.5.144
+Host Created        LINUX
+Inode Number        16548025
+Access Permission   rw-r--r--
+File Size (bytes)   15437
+
+
+                                       Alphabetic List of Variables and Attributes
+
+                            #    Variable       Type    Len    Format    Label
+
+                            2    age            Num       8
+                            9    alc_res        Num       8
+                           18    BODY           Num       8
+                           13    body_typ       Num       8
+                           16    Census_UR      Num       8
+                           22    DEPENDENT      Num       8
+                           15    Func_System    Num       8
+                            6    hrace          Num       8
+                           12    lgt_cond       Num       8
+                           20    LIGHT          Num       8
+                           23    MINORITY       Num       8
+                           17    Motorist       Num       8
+                           21    OUTCOME        Num       8
+                            4    per_typ        Num       8
+                           19    POC            Num       8
+                            5    rcat           Num       8
+                            7    road_fnc       Num       8
+                            3    sex            Num       8    SEXF.
+                           10    spd_lim        Num       8              Recorded Speed Limit
+                           14    tow_veh        Num       8
+                            8    trav_sp        Num       8
+                           11    weather        Num       8
+                            1    year           Num       8
+
+
+                    Summary statistics for Occupant and Non-Occupant Fatalities in the US, 2001-2017                   4
+                                                                                   05:44 Friday, December 18, 2026
+
+                                                   The FREQ Procedure
+
+                                                                Cumulative    Cumulative
+                               year    Frequency     Percent     Frequency      Percent
+                               ---------------------------------------------------------
+                               2001           5        5.00             5         5.00
+                               2002           6        6.00            11        11.00
+                               2003           6        6.00            17        17.00
+                               2004           6        6.00            23        23.00
+                               2005           6        6.00            29        29.00
+                               2006           6        6.00            35        35.00
+                               2007           6        6.00            41        41.00
+                               2008           6        6.00            47        47.00
+                               2009           6        6.00            53        53.00
+                               2010           6        6.00            59        59.00
+                               2011           5        5.00            64        64.00
+                               2012           6        6.00            70        70.00
+                               2013           6        6.00            76        76.00
+                               2014           6        6.00            82        82.00
+                               2015           6        6.00            88        88.00
+                               2016           6        6.00            94        94.00
+                               2017           6        6.00           100       100.00
+
+                    Summary statistics for Occupant and Non-Occupant Fatalities in the US, 2001-2017                   5
+                                                                                   05:44 Friday, December 18, 2026
+
+------------------------------------------------ Motorist=Non-Motorist -------------------------------------------------
+
+                                                   The FREQ Procedure
+
+                                                                Cumulative    Cumulative
+                               year    Frequency     Percent     Frequency      Percent
+                               ---------------------------------------------------------
+                               2001           5        6.25             5         6.25
+                               2002           4        5.00             9        11.25
+                               2003           4        5.00            13        16.25
+                               2004           5        6.25            18        22.50
+                               2005           4        5.00            22        27.50
+                               2006           5        6.25            27        33.75
+                               2007           6        7.50            33        41.25
+                               2008           5        6.25            38        47.50
+                               2009           5        6.25            43        53.75
+                               2010           5        6.25            48        60.00
+                               2011           3        3.75            51        63.75
+                               2012           5        6.25            56        70.00
+                               2013           5        6.25            61        76.25
+                               2014           4        5.00            65        81.25
+                               2015           5        6.25            70        87.50
+                               2016           5        6.25            75        93.75
+                               2017           5        6.25            80       100.00
+
+                    Summary statistics for Occupant and Non-Occupant Fatalities in the US, 2001-2017                   6
+                                                                                   05:44 Friday, December 18, 2026
+
+-------------------------------------------------- Motorist=Motorist ---------------------------------------------------
+
+                                                   The FREQ Procedure
+
+                                                                Cumulative    Cumulative
+                               year    Frequency     Percent     Frequency      Percent
+                               ---------------------------------------------------------
+                               2002           2       10.00             2        10.00
+                               2003           2       10.00             4        20.00
+                               2004           1        5.00             5        25.00
+                               2005           2       10.00             7        35.00
+                               2006           1        5.00             8        40.00
+                               2008           1        5.00             9        45.00
+                               2009           1        5.00            10        50.00
+                               2010           1        5.00            11        55.00
+                               2011           2       10.00            13        65.00
+                               2012           1        5.00            14        70.00
+                               2013           1        5.00            15        75.00
+                               2014           2       10.00            17        85.00
+                               2015           1        5.00            18        90.00
+                               2016           1        5.00            19        95.00
+                               2017           1        5.00            20       100.00
+
+               Summary statistics for Occupant and Non-Occupant Fatalities, by Race in the US, 2001-2017               7
+                                                                                   05:44 Friday, December 18, 2026
+
+--------------------------------------------------------- POC= ---------------------------------------------------------
+
+                                                   The FREQ Procedure
+
+                                                                Cumulative    Cumulative
+                               year    Frequency     Percent     Frequency      Percent
+                               ---------------------------------------------------------
+                               2008           1       33.33             1        33.33
+                               2009           1       33.33             2        66.67
+                               2016           1       33.33             3       100.00
+
+               Summary statistics for Occupant and Non-Occupant Fatalities, by Race in the US, 2001-2017               8
+                                                                                   05:44 Friday, December 18, 2026
+
+------------------------------------------------------ POC=White -------------------------------------------------------
+
+                                                   The FREQ Procedure
+
+                                                                Cumulative    Cumulative
+                               year    Frequency     Percent     Frequency      Percent
+                               ---------------------------------------------------------
+                               2001           2        5.88             2         5.88
+                               2002           2        5.88             4        11.76
+                               2003           2        5.88             6        17.65
+                               2004           2        5.88             8        23.53
+                               2005           2        5.88            10        29.41
+                               2006           2        5.88            12        35.29
+                               2007           2        5.88            14        41.18
+                               2008           2        5.88            16        47.06
+                               2009           2        5.88            18        52.94
+                               2010           2        5.88            20        58.82
+                               2011           2        5.88            22        64.71
+                               2012           2        5.88            24        70.59
+                               2013           2        5.88            26        76.47
+                               2014           2        5.88            28        82.35
+                               2015           1        2.94            29        85.29
+                               2016           2        5.88            31        91.18
+                               2017           3        8.82            34       100.00
+
+               Summary statistics for Occupant and Non-Occupant Fatalities, by Race in the US, 2001-2017               9
+                                                                                   05:44 Friday, December 18, 2026
+
+------------------------------------------------------- POC=POC --------------------------------------------------------
+
+                                                   The FREQ Procedure
+
+                                                                Cumulative    Cumulative
+                               year    Frequency     Percent     Frequency      Percent
+                               ---------------------------------------------------------
+                               2001           3        6.98             3         6.98
+                               2002           2        4.65             5        11.63
+                               2003           2        4.65             7        16.28
+                               2004           3        6.98            10        23.26
+                               2005           2        4.65            12        27.91
+                               2006           3        6.98            15        34.88
+                               2007           4        9.30            19        44.19
+                               2008           2        4.65            21        48.84
+                               2009           2        4.65            23        53.49
+                               2010           3        6.98            26        60.47
+                               2011           1        2.33            27        62.79
+                               2012           3        6.98            30        69.77
+                               2013           3        6.98            33        76.74
+                               2014           2        4.65            35        81.40
+                               2015           4        9.30            39        90.70
+                               2016           2        4.65            41        95.35
+                               2017           2        4.65            43       100.00
+
+               Summary statistics for Occupant and Non-Occupant Fatalities, by Race in the US, 2001-2017              10
+                                                                                   05:44 Friday, December 18, 2026
+
+                                                   The FREQ Procedure
+
+                                                                                   Cumulative    Cumulative
+             per_typ                                      Frequency     Percent     Frequency      Percent
+             ----------------------------------------------------------------------------------------------
+             Driver of a Motor Vehicle in Transport             11       11.00            11        11.00
+             Passenger of a Motor Vehicle in Transport           9        9.00            20        20.00
+             Pedestrian                                         70       70.00            90        90.00
+             Pedalcyclist                                       10       10.00           100       100.00
+
+               Summary statistics for Occupant and Non-Occupant Fatalities, by Race in the US, 2001-2017              11
+                                                                                   05:44 Friday, December 18, 2026
+
+                                                   The FREQ Procedure
+
+                                                                    Cumulative    Cumulative
+                           Motorist        Frequency     Percent     Frequency      Percent
+                           -----------------------------------------------------------------
+                           Non-Motorist          80       80.00            80        80.00
+                           Motorist              20       20.00           100       100.00
+
+               Summary statistics for Occupant and Non-Occupant Fatalities, by Race in the US, 2001-2017              12
+                                                                                   05:44 Friday, December 18, 2026
+
+                                                   The FREQ Procedure
+
+                                                                 Cumulative    Cumulative
+                              sex       Frequency     Percent     Frequency      Percent
+                              -----------------------------------------------------------
+                              Male            57       58.16            57        58.16
+                              Female          41       41.84            98       100.00
+
+                                                 Frequency Missing = 2
+
+               Summary statistics for Occupant and Non-Occupant Fatalities, by Race in the US, 2001-2017              13
+                                                                                   05:44 Friday, December 18, 2026
+
+                                                   The FREQ Procedure
+
+                                                                        Cumulative    Cumulative
+                        hrace                  Frequency     Percent     Frequency      Percent
+                        ------------------------------------------------------------------------
+                        Hispanic                     13       13.00            13        13.00
+                        White, Non-Hispanic          46       46.00            59        59.00
+                        Black, Non-Hispanic          41       41.00           100       100.00
+
+               Summary statistics for Occupant and Non-Occupant Fatalities, by Race in the US, 2001-2017              14
+                                                                                   05:44 Friday, December 18, 2026
+
+                                                   The FREQ Procedure
+
+                                                                                Cumulative    Cumulative
+               rcat                                    Frequency     Percent     Frequency      Percent
+               -----------------------------------------------------------------------------------------
+               White                                         37       37.00            37        37.00
+               Black                                         37       37.00            74        74.00
+               American Indian (inc. Alaska Native)           8        8.00            82        82.00
+               Asian                                         14       14.00            96        96.00
+               Unknown                                        4        4.00           100       100.00
+
+               Summary statistics for Occupant and Non-Occupant Fatalities, by Race in the US, 2001-2017              15
+                                                                                   05:44 Friday, December 18, 2026
+
+                                                   The FREQ Procedure
+
+                                                                 Cumulative    Cumulative
+                               POC      Frequency     Percent     Frequency      Percent
+                               ----------------------------------------------------------
+                               White          37       38.54            37        38.54
+                               POC            59       61.46            96       100.00
+
+                                                 Frequency Missing = 4
+
+               Summary statistics for Occupant and Non-Occupant Fatalities, by Race in the US, 2001-2017              16
+                                                                                   05:44 Friday, December 18, 2026
+
+                                                   The FREQ Procedure
+
+                                                                   Cumulative    Cumulative
+                             Census_UR    Frequency     Percent     Frequency      Percent
+                             --------------------------------------------------------------
+                             Rural              48       48.00            48        48.00
+                             Urban              52       52.00           100       100.00
+
+               Summary statistics for Occupant and Non-Occupant Fatalities, by Race in the US, 2001-2017              17
+                                                                                   05:44 Friday, December 18, 2026
+
+                                                   The FREQ Procedure
+
+                                                                  Cumulative    Cumulative
+                             body_typ    Frequency     Percent     Frequency      Percent
+                             -------------------------------------------------------------
+                                    1          13       13.00            13        13.00
+                                    4          25       25.00            38        38.00
+                                    7          14       14.00            52        52.00
+                                   10          25       25.00            77        77.00
+                                   30          13       13.00            90        90.00
+                                   64          10       10.00           100       100.00
+
+               Summary statistics for Occupant and Non-Occupant Fatalities, by Race in the US, 2001-2017              18
+                                                                                   05:44 Friday, December 18, 2026
+
+                                                   The FREQ Procedure
+
+                                                                               Cumulative    Cumulative
+                Func_System                           Frequency     Percent     Frequency      Percent
+                ---------------------------------------------------------------------------------------
+                Principal Arterial: Interstate              16       16.84            16        16.84
+                Minor Arterial                              32       33.68            48        50.53
+                Local Road or Street                        15       15.79            63        66.32
+                Collector                                   16       16.84            79        83.16
+                Principal Arterial: Non-Interstate          16       16.84            95       100.00
+
+                                                 Frequency Missing = 5
+
+               Summary statistics for Occupant and Non-Occupant Fatalities, by Race in the US, 2001-2017              19
+                                                                                   05:44 Friday, December 18, 2026
+
+                                                   The FREQ Procedure
+
+                                                                  Cumulative    Cumulative
+                             lgt_cond    Frequency     Percent     Frequency      Percent
+                             -------------------------------------------------------------
+                                    1          47       47.00            47        47.00
+                                    2          24       24.00            71        71.00
+                                    3          18       18.00            89        89.00
+                                    5          11       11.00           100       100.00
+
+               Summary statistics for Occupant and Non-Occupant Fatalities, by Race in the US, 2001-2017              20
+                                                                                   05:44 Friday, December 18, 2026
+
+                                                   The FREQ Procedure
+
+                                                                            Cumulative    Cumulative
+                    LIGHT                          Frequency     Percent     Frequency      Percent
+                    --------------------------------------------------------------------------------
+                    Daylight                             47       52.81            47        52.81
+                    Dark, NO Lighting Available          24       26.97            71        79.78
+                    Dark, Lighting Available             18       20.22            89       100.00
+
+                                                 Frequency Missing = 11
+
+               Summary statistics for Occupant and Non-Occupant Fatalities, by Race in the US, 2001-2017              21
+                                                                                   05:44 Friday, December 18, 2026
+
+                                                   The FREQ Procedure
+
+                                                                  Cumulative    Cumulative
+                              weather    Frequency     Percent     Frequency      Percent
+                              ------------------------------------------------------------
+                                    1          20       20.62            20        20.62
+                                    2          19       19.59            39        40.21
+                                    3          19       19.59            58        59.79
+                                    4          19       19.59            77        79.38
+                                    5          20       20.62            97       100.00
+
+                                                 Frequency Missing = 3
+
+               Summary statistics for Occupant and Non-Occupant Fatalities, by Race in the US, 2001-2017              22
+                                                                                   05:44 Friday, December 18, 2026
+
+                                                   The FREQ Procedure
+
+                                                                       Cumulative    Cumulative
+                        OUTCOME               Frequency     Percent     Frequency      Percent
+                        -----------------------------------------------------------------------
+                        White Non-Motorist          34       44.16            34        44.16
+                        POC Non-Motorist            43       55.84            77       100.00
+
+                                                 Frequency Missing = 23
+
+               Summary statistics for Occupant and Non-Occupant Fatalities, by Race in the US, 2001-2017              23
+                                                                                   05:44 Friday, December 18, 2026
+
+                                                   The FREQ Procedure
+
+                                                                     Cumulative    Cumulative
+                          DEPENDENT         Frequency     Percent     Frequency      Percent
+                          -------------------------------------------------------------------
+                          White Motorist           3       15.79             3        15.79
+                          POC Motorist            16       84.21            19       100.00
+
+                                                 Frequency Missing = 81
+
+               Summary statistics for Occupant and Non-Occupant Fatalities, by Race in the US, 2001-2017              24
+                                                                                   05:44 Friday, December 18, 2026
+
+                                                   The FREQ Procedure
+
+                                                                        Cumulative    Cumulative
+                        MINORITY               Frequency     Percent     Frequency      Percent
+                        ------------------------------------------------------------------------
+                        Hispanic                     13       24.07            13        24.07
+                        Black, Non-Hispanic          41       75.93            54       100.00
+
+                                                 Frequency Missing = 46
+
+               Summary statistics for Occupant and Non-Occupant Fatalities, by Race in the US, 2001-2017              25
+                                                                                   05:44 Friday, December 18, 2026
+
+                                                   The FREQ Procedure
+
+                                                Table of POC by Motorist
+
+                                          POC       Motorist
+
+                                          Frequency|
+                                          Percent  |
+                                          Row Pct  |
+                                          Col Pct  |Non-Moto|Motorist|  Total
+                                                   |rist    |        |
+                                          ---------+--------+--------+
+                                          White    |     34 |      3 |     37
+                                                   |  35.42 |   3.13 |  38.54
+                                                   |  91.89 |   8.11 |
+                                                   |  44.16 |  15.79 |
+                                          ---------+--------+--------+
+                                          POC      |     43 |     16 |     59
+                                                   |  44.79 |  16.67 |  61.46
+                                                   |  72.88 |  27.12 |
+                                                   |  55.84 |  84.21 |
+                                          ---------+--------+--------+
+                                          Total          77       19       96
+                                                      80.21    19.79   100.00
+
+                                                 Frequency Missing = 4
+
+                                        Statistics for Table of POC by Motorist
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     1      5.1769    0.0229
+                                 Likelihood Ratio Chi-Square    1      5.7330    0.0166
+                                 Continuity Adj. Chi-Square     1      4.0486    0.0442
+                                 Mantel-Haenszel Chi-Square     1      5.1230    0.0236
+                                 Phi Coefficient                       0.2322
+                                 Contingency Coefficient               0.2262
+                                 Cramer's V                            0.2322
+
+                                           Fisher's Exact Test
+                                           ----------------------------------
+                                           Cell (1,1) Frequency (F)        34
+                                           Left-sided Pr <= F          0.9963
+                                           Right-sided Pr >= F         0.0189
+
+                                           Table Probability (P)       0.0152
+                                           Two-sided Pr <= P           0.0337
+
+                                               Effective Sample Size = 96
+                                                 Frequency Missing = 4
+
+
+               Summary statistics for Occupant and Non-Occupant Fatalities, by Race in the US, 2001-2017              26
+                                                                                   05:44 Friday, December 18, 2026
+
+                                                   The FREQ Procedure
+
+                                              Table of POC by Func_System
+
+                             POC       Func_System
+
+                             Frequency|
+                             Percent  |
+                             Row Pct  |
+                             Col Pct  |Principa|Minor Ar|Local Ro|Collecto|Principa|  Total
+                                      |l Arteri|terial  |ad or St|r       |l Arteri|
+                                      |al: Inte|        |reet    |        |al: Non-|
+                                      |rstate  |        |        |        |Intersta|
+                                      |        |        |        |        |te      |
+                             ---------+--------+--------+--------+--------+--------+
+                             White    |      6 |     11 |      5 |      6 |      7 |     35
+                                      |   6.59 |  12.09 |   5.49 |   6.59 |   7.69 |  38.46
+                                      |  17.14 |  31.43 |  14.29 |  17.14 |  20.00 |
+                                      |  37.50 |  36.67 |  35.71 |  40.00 |  43.75 |
+                             ---------+--------+--------+--------+--------+--------+
+                             POC      |     10 |     19 |      9 |      9 |      9 |     56
+                                      |  10.99 |  20.88 |   9.89 |   9.89 |   9.89 |  61.54
+                                      |  17.86 |  33.93 |  16.07 |  16.07 |  16.07 |
+                                      |  62.50 |  63.33 |  64.29 |  60.00 |  56.25 |
+                             ---------+--------+--------+--------+--------+--------+
+                             Total          16       30       14       15       16       91
+                                         17.58    32.97    15.38    16.48    17.58   100.00
+
+                                                 Frequency Missing = 9
+
+                                       Statistics for Table of POC by Func_System
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     4      0.2958    0.9901
+                                 Likelihood Ratio Chi-Square    4      0.2936    0.9902
+                                 Mantel-Haenszel Chi-Square     1      0.1826    0.6691
+                                 Phi Coefficient                       0.0570
+                                 Contingency Coefficient               0.0569
+                                 Cramer's V                            0.0570
+
+                                               Effective Sample Size = 91
+                                                 Frequency Missing = 9
+
+
+               Summary statistics for Occupant and Non-Occupant Fatalities, by Race in the US, 2001-2017              27
+                                                                                   05:44 Friday, December 18, 2026
+
+                                                   The FREQ Procedure
+
+                                               Table of POC by Census_UR
+
+                                          POC       Census_UR
+
+                                          Frequency|
+                                          Percent  |
+                                          Row Pct  |
+                                          Col Pct  |Rural   |Urban   |  Total
+                                          ---------+--------+--------+
+                                          White    |     17 |     20 |     37
+                                                   |  17.71 |  20.83 |  38.54
+                                                   |  45.95 |  54.05 |
+                                                   |  36.96 |  40.00 |
+                                          ---------+--------+--------+
+                                          POC      |     29 |     30 |     59
+                                                   |  30.21 |  31.25 |  61.46
+                                                   |  49.15 |  50.85 |
+                                                   |  63.04 |  60.00 |
+                                          ---------+--------+--------+
+                                          Total          46       50       96
+                                                      47.92    52.08   100.00
+
+                                                 Frequency Missing = 4
+
+                                        Statistics for Table of POC by Census_UR
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     1      0.0937    0.7595
+                                 Likelihood Ratio Chi-Square    1      0.0937    0.7595
+                                 Continuity Adj. Chi-Square     1      0.0093    0.9234
+                                 Mantel-Haenszel Chi-Square     1      0.0927    0.7608
+                                 Phi Coefficient                      -0.0312
+                                 Contingency Coefficient               0.0312
+                                 Cramer's V                           -0.0312
+
+                                           Fisher's Exact Test
+                                           ----------------------------------
+                                           Cell (1,1) Frequency (F)        17
+                                           Left-sided Pr <= F          0.4620
+                                           Right-sided Pr >= F         0.6967
+
+                                           Table Probability (P)       0.1587
+                                           Two-sided Pr <= P           0.8350
+
+                                               Effective Sample Size = 96
+                                                 Frequency Missing = 4
+
+
+               Summary statistics for Occupant and Non-Occupant Fatalities, by Race in the US, 2001-2017              28
+                                                                                   05:44 Friday, December 18, 2026
+
+                                                   The FREQ Procedure
+
+                                                  Table of POC by year
+
+                                                          POC
+                                                          year
+
+ Frequency|
+ Percent  |
+ Row Pct  |
+ Col Pct  |    2001|    2002|    2003|    2004|    2005|    2006|    2007|    2008|    2009|    2010|    2011|    2012|
+ ---------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+
+ White    |      2 |      3 |      3 |      2 |      2 |      2 |      2 |      2 |      2 |      2 |      3 |      2 |
+          |   2.08 |   3.13 |   3.13 |   2.08 |   2.08 |   2.08 |   2.08 |   2.08 |   2.08 |   2.08 |   3.13 |   2.08 |
+          |   5.41 |   8.11 |   8.11 |   5.41 |   5.41 |   5.41 |   5.41 |   5.41 |   5.41 |   5.41 |   8.11 |   5.41 |
+          |  40.00 |  50.00 |  50.00 |  33.33 |  33.33 |  33.33 |  33.33 |  40.00 |  40.00 |  33.33 |  60.00 |  33.33 |
+ ---------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+
+ POC      |      3 |      3 |      3 |      4 |      4 |      4 |      4 |      3 |      3 |      4 |      2 |      4 |
+          |   3.13 |   3.13 |   3.13 |   4.17 |   4.17 |   4.17 |   4.17 |   3.13 |   3.13 |   4.17 |   2.08 |   4.17 |
+          |   5.08 |   5.08 |   5.08 |   6.78 |   6.78 |   6.78 |   6.78 |   5.08 |   5.08 |   6.78 |   3.39 |   6.78 |
+          |  60.00 |  50.00 |  50.00 |  66.67 |  66.67 |  66.67 |  66.67 |  60.00 |  60.00 |  66.67 |  40.00 |  66.67 |
+ ---------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+
+ Total           5        6        6        6        6        6        6        5        5        6        5        6
+              5.21     6.25     6.25     6.25     6.25     6.25     6.25     5.21     5.21     6.25     5.21     6.25
+
+ Frequency|
+ Percent  |
+ Row Pct  |
+ Col Pct  |    2013|    2014|    2015|    2016|    2017|  Total
+ ---------+--------+--------+--------+--------+--------+
+ White    |      2 |      2 |      1 |      2 |      3 |     37
+          |   2.08 |   2.08 |   1.04 |   2.08 |   3.13 |  38.54
+          |   5.41 |   5.41 |   2.70 |   5.41 |   8.11 |
+          |  33.33 |  33.33 |  16.67 |  40.00 |  60.00 |
+ ---------+--------+--------+--------+--------+--------+
+ POC      |      4 |      4 |      5 |      3 |      2 |     59
+          |   4.17 |   4.17 |   5.21 |   3.13 |   2.08 |  61.46
+          |   6.78 |   6.78 |   8.47 |   5.08 |   3.39 |
+          |  66.67 |  66.67 |  83.33 |  60.00 |  40.00 |
+ ---------+--------+--------+--------+--------+--------+
+ Total           6        6        6        5        5       96
+              6.25     6.25     6.25     5.21     5.21   100.00
+
+                                                 Frequency Missing = 4
+
+                                          Statistics for Table of POC by year
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                    16      4.3888    0.9981
+                                 Likelihood Ratio Chi-Square   16      4.4692    0.9978
+                                 Mantel-Haenszel Chi-Square     1      0.0646    0.7994
+                                 Phi Coefficient                       0.2138
+                                 Contingency Coefficient               0.2091
+                                 Cramer's V                            0.2138
+
+            WARNING: 100% of the cells have expected counts less than 5. Chi-Square may not be a valid test.
+
+                                               Effective Sample Size = 96
+                                                 Frequency Missing = 4
+
+
+               Summary statistics for Occupant and Non-Occupant Fatalities, by Race in the US, 2001-2017              29
+                                                                                   05:44 Friday, December 18, 2026
+
+                                                   The FREQ Procedure
+
+                                               Table of Motorist by year
+
+                                                        Motorist
+                                                          year
+
+    Frequency   |
+    Percent     |
+    Row Pct     |
+    Col Pct     |    2001|    2002|    2003|    2004|    2005|    2006|    2007|    2008|    2009|    2010|    2011|
+    ------------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+
+    Non-Motorist|      5 |      4 |      4 |      5 |      4 |      5 |      6 |      5 |      5 |      5 |      3 |
+                |   5.00 |   4.00 |   4.00 |   5.00 |   4.00 |   5.00 |   6.00 |   5.00 |   5.00 |   5.00 |   3.00 |
+                |   6.25 |   5.00 |   5.00 |   6.25 |   5.00 |   6.25 |   7.50 |   6.25 |   6.25 |   6.25 |   3.75 |
+                | 100.00 |  66.67 |  66.67 |  83.33 |  66.67 |  83.33 | 100.00 |  83.33 |  83.33 |  83.33 |  60.00 |
+    ------------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+
+    Motorist    |      0 |      2 |      2 |      1 |      2 |      1 |      0 |      1 |      1 |      1 |      2 |
+                |   0.00 |   2.00 |   2.00 |   1.00 |   2.00 |   1.00 |   0.00 |   1.00 |   1.00 |   1.00 |   2.00 |
+                |   0.00 |  10.00 |  10.00 |   5.00 |  10.00 |   5.00 |   0.00 |   5.00 |   5.00 |   5.00 |  10.00 |
+                |   0.00 |  33.33 |  33.33 |  16.67 |  33.33 |  16.67 |   0.00 |  16.67 |  16.67 |  16.67 |  40.00 |
+    ------------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+--------+
+    Total              5        6        6        6        6        6        6        6        6        6        5
+                    5.00     6.00     6.00     6.00     6.00     6.00     6.00     6.00     6.00     6.00     5.00
+
+    Frequency   |
+    Percent     |
+    Row Pct     |
+    Col Pct     |    2012|    2013|    2014|    2015|    2016|    2017|  Total
+    ------------+--------+--------+--------+--------+--------+--------+
+    Non-Motorist|      5 |      5 |      4 |      5 |      5 |      5 |     80
+                |   5.00 |   5.00 |   4.00 |   5.00 |   5.00 |   5.00 |  80.00
+                |   6.25 |   6.25 |   5.00 |   6.25 |   6.25 |   6.25 |
+                |  83.33 |  83.33 |  66.67 |  83.33 |  83.33 |  83.33 |
+    ------------+--------+--------+--------+--------+--------+--------+
+    Motorist    |      1 |      1 |      2 |      1 |      1 |      1 |     20
+                |   1.00 |   1.00 |   2.00 |   1.00 |   1.00 |   1.00 |  20.00
+                |   5.00 |   5.00 |  10.00 |   5.00 |   5.00 |   5.00 |
+                |  16.67 |  16.67 |  33.33 |  16.67 |  16.67 |  16.67 |
+    ------------+--------+--------+--------+--------+--------+--------+
+    Total              6        6        6        6        6        6      100
+                    6.00     6.00     6.00     6.00     6.00     6.00   100.00
+
+                                        Statistics for Table of Motorist by year
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                    16      7.0833    0.9716
+                                 Likelihood Ratio Chi-Square   16      8.7303    0.9241
+                                 Mantel-Haenszel Chi-Square     1      0.0037    0.9512
+                                 Phi Coefficient                       0.2661
+                                 Contingency Coefficient               0.2572
+                                 Cramer's V                            0.2661
+
+            WARNING: 100% of the cells have expected counts less than 5. Chi-Square may not be a valid test.
+
+                                                   Sample Size = 100
+
+
+               Summary statistics for Occupant and Non-Occupant Fatalities, by Race in the US, 2001-2017              30
+                                                                                   05:44 Friday, December 18, 2026
+
+--------------------------------------------------------- POC= ---------------------------------------------------------
+
+                                                   The FREQ Procedure
+
+                                                                   Cumulative    Cumulative
+                             Census_UR    Frequency     Percent     Frequency      Percent
+                             --------------------------------------------------------------
+                             Rural               1       33.33             1        33.33
+                             Urban               2       66.67             3       100.00
+
+                                                                        Cumulative    Cumulative
+                       Func_System             Frequency     Percent     Frequency      Percent
+                       -------------------------------------------------------------------------
+                       Minor Arterial                 2       66.67             2        66.67
+                       Local Road or Street           1       33.33             3       100.00
+
+                                                                            Cumulative    Cumulative
+                    LIGHT                          Frequency     Percent     Frequency      Percent
+                    --------------------------------------------------------------------------------
+                    Daylight                              2       66.67             2        66.67
+                    Dark, NO Lighting Available           1       33.33             3       100.00
+
+                                                                 Cumulative    Cumulative
+                              sex       Frequency     Percent     Frequency      Percent
+                              -----------------------------------------------------------
+                              Male             2       66.67             2        66.67
+                              Female           1       33.33             3       100.00
+
+               Summary statistics for Occupant and Non-Occupant Fatalities, by Race in the US, 2001-2017              31
+                                                                                   05:44 Friday, December 18, 2026
+
+------------------------------------------------------ POC=White -------------------------------------------------------
+
+                                                   The FREQ Procedure
+
+                                                                   Cumulative    Cumulative
+                             Census_UR    Frequency     Percent     Frequency      Percent
+                             --------------------------------------------------------------
+                             Rural              16       47.06            16        47.06
+                             Urban              18       52.94            34       100.00
+
+                                                                               Cumulative    Cumulative
+                Func_System                           Frequency     Percent     Frequency      Percent
+                ---------------------------------------------------------------------------------------
+                Principal Arterial: Interstate               6       18.18             6        18.18
+                Minor Arterial                              11       33.33            17        51.52
+                Local Road or Street                         4       12.12            21        63.64
+                Collector                                    5       15.15            26        78.79
+                Principal Arterial: Non-Interstate           7       21.21            33       100.00
+
+                                                 Frequency Missing = 1
+
+                                                                            Cumulative    Cumulative
+                    LIGHT                          Frequency     Percent     Frequency      Percent
+                    --------------------------------------------------------------------------------
+                    Daylight                             17       58.62            17        58.62
+                    Dark, NO Lighting Available           6       20.69            23        79.31
+                    Dark, Lighting Available              6       20.69            29       100.00
+
+                                                 Frequency Missing = 5
+
+                                                                 Cumulative    Cumulative
+                              sex       Frequency     Percent     Frequency      Percent
+                              -----------------------------------------------------------
+                              Male            19       57.58            19        57.58
+                              Female          14       42.42            33       100.00
+
+                                                 Frequency Missing = 1
+
+               Summary statistics for Occupant and Non-Occupant Fatalities, by Race in the US, 2001-2017              32
+                                                                                   05:44 Friday, December 18, 2026
+
+------------------------------------------------------- POC=POC --------------------------------------------------------
+
+                                                   The FREQ Procedure
+
+                                                                   Cumulative    Cumulative
+                             Census_UR    Frequency     Percent     Frequency      Percent
+                             --------------------------------------------------------------
+                             Rural              23       53.49            23        53.49
+                             Urban              20       46.51            43       100.00
+
+                                                                               Cumulative    Cumulative
+                Func_System                           Frequency     Percent     Frequency      Percent
+                ---------------------------------------------------------------------------------------
+                Principal Arterial: Interstate               7       16.67             7        16.67
+                Minor Arterial                              15       35.71            22        52.38
+                Local Road or Street                         5       11.90            27        64.29
+                Collector                                    7       16.67            34        80.95
+                Principal Arterial: Non-Interstate           8       19.05            42       100.00
+
+                                                 Frequency Missing = 1
+
+                                                                            Cumulative    Cumulative
+                    LIGHT                          Frequency     Percent     Frequency      Percent
+                    --------------------------------------------------------------------------------
+                    Daylight                             18       46.15            18        46.15
+                    Dark, NO Lighting Available          11       28.21            29        74.36
+                    Dark, Lighting Available             10       25.64            39       100.00
+
+                                                 Frequency Missing = 4
+
+                                                                 Cumulative    Cumulative
+                              sex       Frequency     Percent     Frequency      Percent
+                              -----------------------------------------------------------
+                              Male            24       55.81            24        55.81
+                              Female          19       44.19            43       100.00
+
+               Summary statistics for Occupant and Non-Occupant Fatalities, by Race in the US, 2001-2017              33
+                                                                                   05:44 Friday, December 18, 2026
+
+------------------------------------------------ Motorist=Non-Motorist -------------------------------------------------
+
+                                                   The FREQ Procedure
+
+                                                                Cumulative    Cumulative
+                               year    Frequency     Percent     Frequency      Percent
+                               ---------------------------------------------------------
+                               2001           5        6.25             5         6.25
+                               2002           4        5.00             9        11.25
+                               2003           4        5.00            13        16.25
+                               2004           5        6.25            18        22.50
+                               2005           4        5.00            22        27.50
+                               2006           5        6.25            27        33.75
+                               2007           6        7.50            33        41.25
+                               2008           5        6.25            38        47.50
+                               2009           5        6.25            43        53.75
+                               2010           5        6.25            48        60.00
+                               2011           3        3.75            51        63.75
+                               2012           5        6.25            56        70.00
+                               2013           5        6.25            61        76.25
+                               2014           4        5.00            65        81.25
+                               2015           5        6.25            70        87.50
+                               2016           5        6.25            75        93.75
+                               2017           5        6.25            80       100.00
+
+               Summary statistics for Occupant and Non-Occupant Fatalities, by Race in the US, 2001-2017              34
+                                                                                   05:44 Friday, December 18, 2026
+
+-------------------------------------------------- Motorist=Motorist ---------------------------------------------------
+
+                                                   The FREQ Procedure
+
+                                                                Cumulative    Cumulative
+                               year    Frequency     Percent     Frequency      Percent
+                               ---------------------------------------------------------
+                               2002           2       10.00             2        10.00
+                               2003           2       10.00             4        20.00
+                               2004           1        5.00             5        25.00
+                               2005           2       10.00             7        35.00
+                               2006           1        5.00             8        40.00
+                               2008           1        5.00             9        45.00
+                               2009           1        5.00            10        50.00
+                               2010           1        5.00            11        55.00
+                               2011           2       10.00            13        65.00
+                               2012           1        5.00            14        70.00
+                               2013           1        5.00            15        75.00
+                               2014           2       10.00            17        85.00
+                               2015           1        5.00            18        90.00
+                               2016           1        5.00            19        95.00
+                               2017           1        5.00            20       100.00
+
+               Summary statistics for Occupant and Non-Occupant Fatalities, by Race in the US, 2001-2017              35
+                                                                                   05:44 Friday, December 18, 2026
+
+--------------------------------------------------------- POC= ---------------------------------------------------------
+
+                                                  The MEANS Procedure
+
+                                                Analysis Variable : age
+
+                                                              Mean
+                                                      ------------
+                                                        55.6666667
+                                                      ------------
+
+
+------------------------------------------------------ POC=White -------------------------------------------------------
+
+                                                Analysis Variable : age
+
+                                                              Mean
+                                                      ------------
+                                                        44.1470588
+                                                      ------------
+
+
+------------------------------------------------------- POC=POC --------------------------------------------------------
+
+                                                Analysis Variable : age
+
+                                                              Mean
+                                                      ------------
+                                                        43.4186047
+                                                      ------------
+
+
+                                      Stepwise Regression on Traffic Fatality Data                                    36
+                                                                                   05:44 Friday, December 18, 2026
+
+                                                 The LOGISTIC Procedure
+                                                   Model Information              
+
+                                      Data Set                   WORK.TRAFFIC_FATS
+                                      Response Variable          OUTCOME          
+                                      Number of Response Levels  2                
+                                      Model                      binary logit     
+                                      Optimization Technique     Fisher's scoring 
+
+                                         Number of Observations Read       100
+                                         Number of Observations Used        62
+
+                                                   Response Profile                 
+                                  Probability modeled is OUTCOME='White Non-Motorist'
+
+                                  Ordered Value  OUTCOME             Total Frequency
+                                  -------------  ------------------  ---------------
+                                              1  White Non-Motorist               26
+                                              2  POC Non-Motorist                 36
+
+                                                Class Level Information                                          
+
+                                                                            Design Variables
+      Class        Value                                                                                         
+      -----------  ----------------------------------  --------  --------  --------  --------  --------  --------
+      OUTCOME      POC Non-Motorist                           1         0                                        
+                   White Non-Motorist                         0         1                                        
+      Census_UR    Urban                                      1         0                                        
+                   Rural                                      0         1                                        
+      Func_System  Collector                                  1         0         0         0         0         0
+                   Local Road or Street                       0         1         0         0         0         0
+                   Minor Arterial                             0         0         1         0         0         0
+                   Missing                                    0         0         0         1         0         0
+                   Principal Arterial: Interstate             0         0         0         0         1         0
+                   Principal Arterial: Non-Interstate         0         0         0         0         0         1
+      BODY         Large Truck                                1         0         0                              
+                   Light Truck                                0         1         0                              
+                   Passanger Car                              0         0         1                              
+      sex          Female                                     1         0                                        
+                   Male                                       0         1                                        
+      LIGHT        Dark, Lighting Available                   1         0         0                              
+                   Dark, NO Lighting Available                0         1         0                              
+                   Daylight                                   0         0         1                              
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                 Model Fit Statistics                
+
+                                  Criterion  Intercept Only  Intercept and Covariates
+                                  ---------  --------------  ------------------------
+                                  AIC                42.450                    65.876
+                                  SC                 44.577                    95.656
+                                  -2 Log L           40.450                    37.876
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio      2.5740        13      0.9991
+                                   Score                 3.1370        13      0.9974
+                                   Wald                  2.0375        13      0.9997
+
+                                               Type 3 Analysis of Effects            
+
+                                   Effect             DF  Wald Chi-Square  Pr > ChiSq
+                                   -----------  --------  ---------------  ----------
+                                   age                 1           0.1041      0.7469
+                                   sex                 1           0.0189      0.8906
+                                   Census_UR           1           0.0693      0.7924
+                                   Func_System         5           0.8701      0.9724
+                                   trav_sp             1           0.0627      0.8023
+                                   LIGHT               2           0.5107      0.7746
+                                   year                1           0.0119      0.9132
+                                   age*trav_sp         1           0.2806      0.5963
+
+                                           Analysis of Maximum Likelihood Estimates                                            
+
+Parameter                                                             DF  Estimate  Standard Error  Wald Chi-Square  Pr > ChiSq
+--------------------  ----------------------------------------  --------  --------  --------------  ---------------  ----------
+Intercept                                                              1   13.9471           123.1           0.0128      0.9098
+age                                                                    1    0.0102          0.0316           0.1041      0.7469
+sex                   Female                                           1   -0.0732          0.5322           0.0189      0.8906
+sex                   Male                                             0         0               .                .           .
+Census_UR             Urban                                            1   -0.3024          1.1490           0.0693      0.7924
+Census_UR             Rural                                            0         0               .                .           .
+Func_System           Collector                                        1   -0.9372          1.4350           0.4265      0.5137
+Func_System           Local Road or Street                             1    0.0185          0.9216           0.0004      0.9840
+Func_System           Minor Arterial                                   1   -0.9950          1.1819           0.7087      0.3999
+Func_System           Missing                                          1   -0.2551          1.6545           0.0238      0.8775
+Func_System           Principal Arterial: Interstate                   1   -0.7595          1.6327           0.2164      0.6418
+Func_System           Principal Arterial: Non-Interstate               0         0               .                .           .
+trav_sp                                                                1   0.00978          0.0391           0.0627      0.8023
+LIGHT                 Dark, Lighting Available                         1   -0.4833          0.7866           0.3774      0.5390
+LIGHT                 Dark, NO Lighting Available                      1   -0.4401          0.7324           0.3611      0.5479
+LIGHT                 Daylight                                         0         0               .                .           .
+year                                                                   1  -0.00667          0.0612           0.0119      0.9132
+Census_UR*Func_Syste  Urban Local Road or Street                       0         0               .                .           .
+Census_UR*Func_Syste  Urban Minor Arterial                             0         0               .                .           .
+Census_UR*Func_Syste  Urban Missing                                    0         0               .                .           .
+Census_UR*Func_Syste  Urban Principal Arterial: Non-Interstate         0         0               .                .           .
+Census_UR*Func_Syste  Rural Collector                                  0         0               .                .           .
+Census_UR*Func_Syste  Rural Minor Arterial                             0         0               .                .           .
+Census_UR*Func_Syste  Rural Principal Arterial: Interstate             0         0               .                .           .
+age*trav_sp                                                            1  -3.97E-4        7.501E-4           0.2806      0.5963
+
+                                                 Odds Ratio Estimates                                   
+
+                                                                              95% Wald Confidence Limits
+               Effect                                         Point Estimate                            
+               ---------------------------------------------  --------------  ------------  ------------
+               sex Female vs Male                                      0.929         0.327         2.638
+               LIGHT Dark, Lighting Available vs Daylight              0.617         0.132         2.882
+               LIGHT Dark, NO Lighting Available vs Daylight           0.644         0.153         2.706
+               year                                                    0.993         0.881         1.120
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant      62.5  Somers' D     0.250
+                             Percent Discordant      37.5  Gamma         0.250
+                             Percent Tied             0.0  Tau-a         0.124
+                             Pairs                    936  c             0.625
+
+                                         Odds Ratio Estimates and Wald Confidence Intervals                                         
+
+                                                                                                               95% Confidence Limits
+Odds Ratio                                                                                           Estimate                       
+---------------------------------------------------------------------------------------------------  --------  ----------  ---------
+age at trav_sp=37.016129                                                                                0.995       0.969      1.023
+sex Female vs Male                                                                                      0.929       0.327      2.638
+Census_UR Urban vs Rural at Func_System=Collector                                                       0.739       0.078      7.026
+Census_UR Urban vs Rural at Func_System=Local Road or Street                                            0.739       0.078      7.026
+Census_UR Urban vs Rural at Func_System=Minor Arterial                                                  0.739       0.078      7.026
+Census_UR Urban vs Rural at Func_System=Missing                                                         0.739       0.078      7.026
+Census_UR Urban vs Rural at Func_System=Principal Arterial: Interstate                                  0.739       0.078      7.026
+Census_UR Urban vs Rural at Func_System=Principal Arterial: Non-Interstate                              0.739       0.078      7.026
+Func_System Collector vs Local Road or Street at Census_UR=Urban                                        0.385       0.021      7.138
+Func_System Collector vs Minor Arterial at Census_UR=Urban                                              1.059       0.172      6.536
+Func_System Collector vs Missing at Census_UR=Urban                                                     0.506       0.011     24.048
+Func_System Collector vs Principal Arterial: Interstate at Census_UR=Urban                              0.837       0.104      6.743
+Func_System Collector vs Principal Arterial: Non-Interstate at Census_UR=Urban                          0.392       0.024      6.523
+Func_System Local Road or Street vs Minor Arterial at Census_UR=Urban                                   2.755       0.240     31.678
+Func_System Local Road or Street vs Missing at Census_UR=Urban                                          1.315       0.047     37.108
+Func_System Local Road or Street vs Principal Arterial: Interstate at Census_UR=Urban                   2.177       0.086     54.851
+Func_System Local Road or Street vs Principal Arterial: Non-Interstate at Census_UR=Urban               1.019       0.167      6.202
+Func_System Minor Arterial vs Missing at Census_UR=Urban                                                0.477       0.016     14.194
+Func_System Minor Arterial vs Principal Arterial: Interstate at Census_UR=Urban                         0.790       0.091      6.888
+Func_System Minor Arterial vs Principal Arterial: Non-Interstate at Census_UR=Urban                     0.370       0.036      3.749
+Func_System Missing vs Principal Arterial: Interstate at Census_UR=Urban                                1.656       0.026    105.486
+Func_System Missing vs Principal Arterial: Non-Interstate at Census_UR=Urban                            0.775       0.030     19.840
+Func_System Principal Arterial: Interstate vs Principal Arterial: Non-Interstate at Census_UR=Urban     0.468       0.019     11.480
+Func_System Collector vs Local Road or Street at Census_UR=Rural                                        0.385       0.021      7.138
+Func_System Collector vs Minor Arterial at Census_UR=Rural                                              1.059       0.172      6.536
+Func_System Collector vs Missing at Census_UR=Rural                                                     0.506       0.011     24.048
+Func_System Collector vs Principal Arterial: Interstate at Census_UR=Rural                              0.837       0.104      6.743
+Func_System Collector vs Principal Arterial: Non-Interstate at Census_UR=Rural                          0.392       0.024      6.523
+Func_System Local Road or Street vs Minor Arterial at Census_UR=Rural                                   2.755       0.240     31.678
+Func_System Local Road or Street vs Missing at Census_UR=Rural                                          1.315       0.047     37.108
+Func_System Local Road or Street vs Principal Arterial: Interstate at Census_UR=Rural                   2.177       0.086     54.851
+Func_System Local Road or Street vs Principal Arterial: Non-Interstate at Census_UR=Rural               1.019       0.167      6.202
+Func_System Minor Arterial vs Missing at Census_UR=Rural                                                0.477       0.016     14.194
+Func_System Minor Arterial vs Principal Arterial: Interstate at Census_UR=Rural                         0.790       0.091      6.888
+Func_System Minor Arterial vs Principal Arterial: Non-Interstate at Census_UR=Rural                     0.370       0.036      3.749
+Func_System Missing vs Principal Arterial: Interstate at Census_UR=Rural                                1.656       0.026    105.486
+Func_System Missing vs Principal Arterial: Non-Interstate at Census_UR=Rural                            0.775       0.030     19.840
+Func_System Principal Arterial: Interstate vs Principal Arterial: Non-Interstate at Census_UR=Rural     0.468       0.019     11.480
+trav_sp at age=43.5967742                                                                               0.992       0.955      1.031
+LIGHT Dark, Lighting Available vs Dark, NO Lighting Available                                           0.958       0.199      4.599
+LIGHT Dark, Lighting Available vs Daylight                                                              0.617       0.132      2.882
+LIGHT Dark, NO Lighting Available vs Daylight                                                           0.644       0.153      2.706
+year                                                                                                    0.993       0.881      1.120
+
+                                       Partition for the Hosmer and Lemeshow Test                 
+
+                                          OUTCOME = White Non-Motorist  OUTCOME = POC Non-Motorist
+                         Group     Total       Observed       Expected      Observed      Expected
+                      --------  --------  -------------  -------------  ------------  ------------
+                             1         6              2           1.83             4          4.17
+                             2         6              2           2.00             4          4.00
+                             3         6              1           2.12             5          3.88
+                             4         6              3           2.25             3          3.75
+                             5         6              3           2.44             3          3.56
+                             6         6              1           2.63             5          3.37
+                             7         6              2           2.77             4          3.23
+                             8         6              4           2.93             2          3.07
+                             9         6              3           3.15             3          2.85
+                            10         8              5           4.74             3          3.26
+
+                                        Hosmer and Lemeshow Goodness-of-Fit Test
+
+                                        Chi-Square        DF  Pr > ChiSq
+                                        ----------  --------  ----------
+                                            4.5812         8      0.8013
+
+
+                                      Stepwise Regression on Traffic Fatality Data                                    37
+                                                                                   05:44 Friday, December 18, 2026
+
+                                                 The LOGISTIC Procedure
+                                                   Model Information              
+
+                                      Data Set                   WORK.TRAFFIC_FATS
+                                      Response Variable          OUTCOME          
+                                      Number of Response Levels  2                
+                                      Model                      binary logit     
+                                      Optimization Technique     Fisher's scoring 
+
+                                         Number of Observations Read       100
+                                         Number of Observations Used        62
+
+                                                   Response Profile                 
+                                  Probability modeled is OUTCOME='White Non-Motorist'
+
+                                  Ordered Value  OUTCOME             Total Frequency
+                                  -------------  ------------------  ---------------
+                                              1  White Non-Motorist               26
+                                              2  POC Non-Motorist                 36
+
+                                                Class Level Information                                          
+
+                                                                            Design Variables
+      Class        Value                                                                                         
+      -----------  ----------------------------------  --------  --------  --------  --------  --------  --------
+      OUTCOME      POC Non-Motorist                           1         0                                        
+                   White Non-Motorist                         0         1                                        
+      Census_UR    Urban                                      1         0                                        
+                   Rural                                      0         1                                        
+      Func_System  Collector                                  1         0         0         0         0         0
+                   Local Road or Street                       0         1         0         0         0         0
+                   Minor Arterial                             0         0         1         0         0         0
+                   Missing                                    0         0         0         1         0         0
+                   Principal Arterial: Interstate             0         0         0         0         1         0
+                   Principal Arterial: Non-Interstate         0         0         0         0         0         1
+      BODY         Large Truck                                1         0         0                              
+                   Light Truck                                0         1         0                              
+                   Passanger Car                              0         0         1                              
+      sex          Female                                     1         0                                        
+                   Male                                       0         1                                        
+      LIGHT        Dark, Lighting Available                   1         0         0                              
+                   Dark, NO Lighting Available                0         1         0                              
+                   Daylight                                   0         0         1                              
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                 Model Fit Statistics                
+
+                                  Criterion  Intercept Only  Intercept and Covariates
+                                  ---------  --------------  ------------------------
+                                  AIC                42.450                    65.876
+                                  SC                 44.577                    95.656
+                                  -2 Log L           40.450                    37.876
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio      2.5740        13      0.9991
+                                   Score                 3.1370        13      0.9974
+                                   Wald                  2.0375        13      0.9997
+
+                                               Type 3 Analysis of Effects            
+
+                                   Effect             DF  Wald Chi-Square  Pr > ChiSq
+                                   -----------  --------  ---------------  ----------
+                                   age                 1           0.1041      0.7469
+                                   sex                 1           0.0189      0.8906
+                                   Census_UR           1           0.0693      0.7924
+                                   Func_System         5           0.8701      0.9724
+                                   trav_sp             1           0.0627      0.8023
+                                   LIGHT               2           0.5107      0.7746
+                                   year                1           0.0119      0.9132
+                                   age*trav_sp         1           0.2806      0.5963
+
+                                           Analysis of Maximum Likelihood Estimates                                            
+
+Parameter                                                             DF  Estimate  Standard Error  Wald Chi-Square  Pr > ChiSq
+--------------------  ----------------------------------------  --------  --------  --------------  ---------------  ----------
+Intercept                                                              1   13.9471           123.1           0.0128      0.9098
+age                                                                    1    0.0102          0.0316           0.1041      0.7469
+sex                   Female                                           1   -0.0732          0.5322           0.0189      0.8906
+sex                   Male                                             0         0               .                .           .
+Census_UR             Urban                                            1   -0.3024          1.1490           0.0693      0.7924
+Census_UR             Rural                                            0         0               .                .           .
+Func_System           Collector                                        1   -0.9372          1.4350           0.4265      0.5137
+Func_System           Local Road or Street                             1    0.0185          0.9216           0.0004      0.9840
+Func_System           Minor Arterial                                   1   -0.9950          1.1819           0.7087      0.3999
+Func_System           Missing                                          1   -0.2551          1.6545           0.0238      0.8775
+Func_System           Principal Arterial: Interstate                   1   -0.7595          1.6327           0.2164      0.6418
+Func_System           Principal Arterial: Non-Interstate               0         0               .                .           .
+trav_sp                                                                1   0.00978          0.0391           0.0627      0.8023
+LIGHT                 Dark, Lighting Available                         1   -0.4833          0.7866           0.3774      0.5390
+LIGHT                 Dark, NO Lighting Available                      1   -0.4401          0.7324           0.3611      0.5479
+LIGHT                 Daylight                                         0         0               .                .           .
+year                                                                   1  -0.00667          0.0612           0.0119      0.9132
+Census_UR*Func_Syste  Urban Local Road or Street                       0         0               .                .           .
+Census_UR*Func_Syste  Urban Minor Arterial                             0         0               .                .           .
+Census_UR*Func_Syste  Urban Missing                                    0         0               .                .           .
+Census_UR*Func_Syste  Urban Principal Arterial: Non-Interstate         0         0               .                .           .
+Census_UR*Func_Syste  Rural Collector                                  0         0               .                .           .
+Census_UR*Func_Syste  Rural Minor Arterial                             0         0               .                .           .
+Census_UR*Func_Syste  Rural Principal Arterial: Interstate             0         0               .                .           .
+age*trav_sp                                                            1  -3.97E-4        7.501E-4           0.2806      0.5963
+
+                                                 Odds Ratio Estimates                                   
+
+                                                                              95% Wald Confidence Limits
+               Effect                                         Point Estimate                            
+               ---------------------------------------------  --------------  ------------  ------------
+               sex Female vs Male                                      0.929         0.327         2.638
+               LIGHT Dark, Lighting Available vs Daylight              0.617         0.132         2.882
+               LIGHT Dark, NO Lighting Available vs Daylight           0.644         0.153         2.706
+               year                                                    0.993         0.881         1.120
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant      62.5  Somers' D     0.250
+                             Percent Discordant      37.5  Gamma         0.250
+                             Percent Tied             0.0  Tau-a         0.124
+                             Pairs                    936  c             0.625
+
+                                         Odds Ratio Estimates and Wald Confidence Intervals                                         
+
+                                                                                                               95% Confidence Limits
+Odds Ratio                                                                                           Estimate                       
+---------------------------------------------------------------------------------------------------  --------  ----------  ---------
+age at trav_sp=37.016129                                                                                0.995       0.969      1.023
+sex Female vs Male                                                                                      0.929       0.327      2.638
+Census_UR Urban vs Rural at Func_System=Collector                                                       0.739       0.078      7.026
+Census_UR Urban vs Rural at Func_System=Local Road or Street                                            0.739       0.078      7.026
+Census_UR Urban vs Rural at Func_System=Minor Arterial                                                  0.739       0.078      7.026
+Census_UR Urban vs Rural at Func_System=Missing                                                         0.739       0.078      7.026
+Census_UR Urban vs Rural at Func_System=Principal Arterial: Interstate                                  0.739       0.078      7.026
+Census_UR Urban vs Rural at Func_System=Principal Arterial: Non-Interstate                              0.739       0.078      7.026
+Func_System Collector vs Local Road or Street at Census_UR=Urban                                        0.385       0.021      7.138
+Func_System Collector vs Minor Arterial at Census_UR=Urban                                              1.059       0.172      6.536
+Func_System Collector vs Missing at Census_UR=Urban                                                     0.506       0.011     24.048
+Func_System Collector vs Principal Arterial: Interstate at Census_UR=Urban                              0.837       0.104      6.743
+Func_System Collector vs Principal Arterial: Non-Interstate at Census_UR=Urban                          0.392       0.024      6.523
+Func_System Local Road or Street vs Minor Arterial at Census_UR=Urban                                   2.755       0.240     31.678
+Func_System Local Road or Street vs Missing at Census_UR=Urban                                          1.315       0.047     37.108
+Func_System Local Road or Street vs Principal Arterial: Interstate at Census_UR=Urban                   2.177       0.086     54.851
+Func_System Local Road or Street vs Principal Arterial: Non-Interstate at Census_UR=Urban               1.019       0.167      6.202
+Func_System Minor Arterial vs Missing at Census_UR=Urban                                                0.477       0.016     14.194
+Func_System Minor Arterial vs Principal Arterial: Interstate at Census_UR=Urban                         0.790       0.091      6.888
+Func_System Minor Arterial vs Principal Arterial: Non-Interstate at Census_UR=Urban                     0.370       0.036      3.749
+Func_System Missing vs Principal Arterial: Interstate at Census_UR=Urban                                1.656       0.026    105.486
+Func_System Missing vs Principal Arterial: Non-Interstate at Census_UR=Urban                            0.775       0.030     19.840
+Func_System Principal Arterial: Interstate vs Principal Arterial: Non-Interstate at Census_UR=Urban     0.468       0.019     11.480
+Func_System Collector vs Local Road or Street at Census_UR=Rural                                        0.385       0.021      7.138
+Func_System Collector vs Minor Arterial at Census_UR=Rural                                              1.059       0.172      6.536
+Func_System Collector vs Missing at Census_UR=Rural                                                     0.506       0.011     24.048
+Func_System Collector vs Principal Arterial: Interstate at Census_UR=Rural                              0.837       0.104      6.743
+Func_System Collector vs Principal Arterial: Non-Interstate at Census_UR=Rural                          0.392       0.024      6.523
+Func_System Local Road or Street vs Minor Arterial at Census_UR=Rural                                   2.755       0.240     31.678
+Func_System Local Road or Street vs Missing at Census_UR=Rural                                          1.315       0.047     37.108
+Func_System Local Road or Street vs Principal Arterial: Interstate at Census_UR=Rural                   2.177       0.086     54.851
+Func_System Local Road or Street vs Principal Arterial: Non-Interstate at Census_UR=Rural               1.019       0.167      6.202
+Func_System Minor Arterial vs Missing at Census_UR=Rural                                                0.477       0.016     14.194
+Func_System Minor Arterial vs Principal Arterial: Interstate at Census_UR=Rural                         0.790       0.091      6.888
+Func_System Minor Arterial vs Principal Arterial: Non-Interstate at Census_UR=Rural                     0.370       0.036      3.749
+Func_System Missing vs Principal Arterial: Interstate at Census_UR=Rural                                1.656       0.026    105.486
+Func_System Missing vs Principal Arterial: Non-Interstate at Census_UR=Rural                            0.775       0.030     19.840
+Func_System Principal Arterial: Interstate vs Principal Arterial: Non-Interstate at Census_UR=Rural     0.468       0.019     11.480
+trav_sp at age=43.5967742                                                                               0.992       0.955      1.031
+LIGHT Dark, Lighting Available vs Dark, NO Lighting Available                                           0.958       0.199      4.599
+LIGHT Dark, Lighting Available vs Daylight                                                              0.617       0.132      2.882
+LIGHT Dark, NO Lighting Available vs Daylight                                                           0.644       0.153      2.706
+year                                                                                                    0.993       0.881      1.120
+
+                                       Partition for the Hosmer and Lemeshow Test                 
+
+                                          OUTCOME = White Non-Motorist  OUTCOME = POC Non-Motorist
+                         Group     Total       Observed       Expected      Observed      Expected
+                      --------  --------  -------------  -------------  ------------  ------------
+                             1         6              2           1.83             4          4.17
+                             2         6              2           2.00             4          4.00
+                             3         6              1           2.12             5          3.88
+                             4         6              3           2.25             3          3.75
+                             5         6              3           2.44             3          3.56
+                             6         6              1           2.63             5          3.37
+                             7         6              2           2.77             4          3.23
+                             8         6              4           2.93             2          3.07
+                             9         6              3           3.15             3          2.85
+                            10         8              5           4.74             3          3.26
+
+                                        Hosmer and Lemeshow Goodness-of-Fit Test
+
+                                        Chi-Square        DF  Pr > ChiSq
+                                        ----------  --------  ----------
+                                            4.5812         8      0.8013
+
+
+                   Prediction of POC Non-Motorist Fatality Rates, Function of AGE, given Func_System.                 38
+                                                                                   05:44 Friday, December 18, 2026
+
+
+                                                   The PLM Procedure
+
+
+
+                                                   Store Information                                                 
+
+  Item Store             WORK.LOGIT_MODEL                                                                            
+  Data Set Created From  WORK.TRAFFIC_FATS                                                                           
+  Created By             PROC LOGISTIC                                                                               
+  Date Created           18DEC26:05:44:28                                                                            
+  Response Variable      OUTCOME                                                                                     
+  Link Function          Logit                                                                                       
+  Distribution           Binary                                                                                      
+  Class Variables        OUTCOME Census_UR Func_System BODY sex LIGHT                                                
+  Model Effects          Intercept age sex Census_UR Func_System trav_sp LIGHT year Census_UR*Func_System age*trav_sp
+
+
+
+               Class Level Information
+
+  Class                Levels    Values
+  census_ur                 2    Urban Rural
+  func_system               6    Collector Local Road or Street Minor Arterial Missing Principal Arterial: Interstate Principal Arterial: Non-Interstate
+  sex                       2    Female Male
+  light                     3    Dark, Lighting Available Dark, NO Lighting Available Daylight
+
+------------------------------ Census_UR=Rural -------------------------------
+------------------------------ Census_UR=Urban -------------------------------

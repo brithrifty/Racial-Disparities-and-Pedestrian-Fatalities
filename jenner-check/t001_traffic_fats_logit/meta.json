@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_traffic_fats_logit",
+  "source_file": "Health_Disparities_byRace_Pedestrian_Model.sas",
+  "source_blob_sha": "154cb368b176f17a8ff54d386f2d172954e50cd2",
+  "source_commit": "80923459915bdcb5fe28ac78911622191d8c227a",
+  "notes": "PROC FORMAT block (lines 17-84) plus the Traffic_Fats cleaning, PROC FREQ/MEANS descriptive section and the Firth PROC LOGISTIC / PLM / SGPLOT section (lines 879-end), unchanged; OUT.PED_FATS replaced by 100 illustrative rows in autoexec.sas because the FARS libraries are not in the repo."
+}
