@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-18T05:44:40.776257Z",
+  "_captured_run_id": "r_d5681b38971d4767b61513ede334c212",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.TRAFFIC_FATS has 100 observations",
+    "NOTE: The data set WORK.TRAFFIC_FATS_1 has 77 observations",
+    "NOTE: The data set WORK.RACIAL_NMF has 100 observations and 25 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

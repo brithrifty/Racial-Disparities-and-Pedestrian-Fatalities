@@ -1,0 +1,932 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* stand-in for OUT.PED_FATS: 100 illustrative rows with the FARS column names the script reads */
+4          libname out '.';
+NOTE: Libref OUT was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_d5681b38971d4767b61513ede334c212
+5          proc format; value sexf 1='Male' 2='Female' 8='Not Reported' 9='Unknown'; run; /* SEX carries a display format, as the model's ref='Male' needs */
+NOTE: Format SEXF has been output.
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+6          data out.ped_fats;
+7            do i = 1 to 100;
+8              r1 = mod(i*37 + 11, 101);
+9              r2 = mod(i*53 + 7, 97);
+10             r3 = mod(i*29 + 3, 89);
+11             year = 2001 + mod(i*7, 17);
+12             age = 5 + mod(i*13, 80);
+13             sex = 1 + (mod(i*5, 7) < 3);
+14             if i in (14, 57) then sex = 9;
+15             if r1 < 80 then per_typ = 5; else if r1 < 90 then per_typ = 6; else per_typ = 1;
+16             if mod(i, 11) = 0 then per_typ = 2;
+17             rcat = 1;
+18             if r2 < 38 then rcat = 2; else if r2 < 52 then rcat = 4; else if r2 < 60 then rcat = 3;
+19             if mod(i, 23) = 0 then rcat = 8;
+20             if mod(i, 4) = 0 then hrace = 2; else hrace = 3;
+21             if rcat = 1 then hrace = 2;
+22             if r3 < 12 then hrace = 1;
+23             if mod(i, 2) = 0 then road_fnc = 1 + mod(i, 6); else road_fnc = 11 + mod(i, 6);
+24             if mod(i, 19) = 0 then road_fnc = 99;
+25             trav_sp = 15 + 5*mod(i*3, 10);
+26             if mod(i, 17) = 0 then trav_sp = 999;
+27             alc_res = mod(i*9, 40);
+28             if mod(i, 13) = 0 then alc_res = 99;
+29             spd_lim = 25 + 5*mod(i, 8);
+30             if mod(i, 29) = 0 then spd_lim = 99;
+31             weather = 1 + mod(i, 5);
+32             if mod(i, 31) = 0 then weather = 9;
+33             lgt_cond = 1 + mod(i*r2, 3);
+34             if mod(i, 9) = 0 then lgt_cond = 5;
+35             body_typ = 1 + mod(i*3, 12);
+36             if mod(i, 6) = 0 then body_typ = 30;
+37             if mod(i, 10) = 0 then body_typ = 64;
+38             tow_veh = 0;
+39             output;
+40           end;
+41           format sex sexf.;
+42           drop i r1 r2 r3;
+43         run;
+
+NOTE: The data set OUT.PED_FATS has 100 observations and 14 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+44
+45         PROC FORMAT;
+46           VALUE PERFMT
+47           1 = 'Driver of a Motor Vehicle in Transport'
+48           2 = 'Passenger of a Motor Vehicle in Transport'
+49           3 = 'Occupant of a Motor Vehicle Not in Transport'
+50           5 = 'Pedestrian'
+51           6,7 = 'Pedalcyclist'
+52           9 = 'Unknown Occupant Type in a Motor Vehicle in Transport';
+53
+54           VALUE LANDFMT
+55           1 = 'Rural'
+56           2 = 'Urban'
+57           3 = 'Unknown';
+58
+59           VALUE SPDFMT
+60           0 = 'Not Speeding'
+61           1 = 'Speeding';
+62
+63           VALUE ALCTFMT
+64           1 = 'Tested With Known Results'
+65           2 = 'Tested With Unknown Results'
+66           3 = 'Not Tested'
+67           4 = 'Unknown If Tested';
+68
+69           VALUE BODYFMT
+70           1 = 'Passenger Car'
+71           2 = 'Light Truck - Pickup'
+72           3 = 'Light Truck - Utility'
+73           4 = 'Light Truck - Van'
+74           5 = 'Light Truck - Other'
+75           6 = 'Large Truck'
+76           7 = 'Motorcycle'
+77           8 = 'Bus'
+78           9 = 'Other/Unknown Vehicle'
+79           10 = 'Missing - No Striking Vehicle Match';
+80
+81           VALUE RESTFMT
+82           1 = 'Restrained'
+83           2 = 'Unrestrained'
+84           3 = 'Unknown';
+85
+86           VALUE RACEFMT
+87           1 = 'White'
+88           2 = 'Black'
+89           3 = 'American Indian (inc. Alaska Native)'
+90           4 = 'Asian'
+91           5 = 'Native Hawaiian or Other Pacific Islander'
+92           6 = 'Multiple Races'
+93           7 = 'All Other Races'
+94           8 = 'Unknown';
+95
+96           VALUE HISPFMT
+97           1 = 'Non-Hispanic'
+98           2 = 'Hispanic'
+99           3 = 'Unknown';
+100
+101          VALUE HRACEFMT  /* OMB CLASSIFICATIONS */
+102          1 = 'Hispanic'
+103          2 = 'White, Non-Hispanic'
+104          3 = 'Black, Non-Hispanic'
+105          4 = 'American Indian, Non-Hispanic/ Unknown'
+106          5 = 'Asian, Non-Hispanic/ Unknown'
+107          6 = 'Native Hawaiian or Other Pacific Islander, Non-Hispanic/ Unknown'
+108          7 = 'Multiple Races, Non-Hispanic/ Unknown'
+109          8 = 'All Others'
+110          9 = 'Unknown';
+111        RUN;
+NOTE: Format PERFMT has been output.
+NOTE: Format LANDFMT has been output.
+NOTE: Format SPDFMT has been output.
+NOTE: Format ALCTFMT has been output.
+NOTE: Format BODYFMT has been output.
+NOTE: Format RESTFMT has been output.
+NOTE: Format RACEFMT has been output.
+NOTE: Format HISPFMT has been output.
+NOTE: Format HRACEFMT has been output.
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+112
+113
+114        Data Traffic_Fats;
+115        	set OUT.PED_FATS;
+116
+117        *Clean Data;
+118        	If TRAV_SP in (997 998 999) then TRAV_SP=.;
+119        	If ALC_RES = 99 then ALC_RES=.;
+120        	If SPD_LIM = 99 then SPD_LIM=.;
+121        	If WEATHER = 9 then WEATHER=.;
+122
+123        *Create Function System Classification Variable;
+124        	If ROAD_FNC=. then Func_System=.;
+125        	else if ROAD_FNC= " " then Func_System=.;
+126        	else If ROAD_FNC = 1 then Func_System=1;
+127        	else if ROAD_FNC = 2 then Func_System=2;
+128        	else if ROAD_FNC = 3 then Func_System=3;
+129        	else if ROAD_FNC = 4 then Func_System=4;
+130        	else if ROAD_FNC = 5 then Func_System=5;
+131        	else if ROAD_FNC = 6 then Func_System=6;
+132        	else if ROAD_FNC = 9 then Func_System=7;
+133
+134        	else if ROAD_FNC = 11 then Func_System=1;
+135        	else if ROAD_FNC = 12 then Func_System=8;
+136        	else if ROAD_FNC = 13 then Func_System=2;
+137        	else if ROAD_FNC = 14 then Func_System=3;
+138        	else if ROAD_FNC = 15 then Func_System=9;
+139        	else if ROAD_FNC = 16 then Func_System=6;
+140        	else if ROAD_FNC = 19 then Func_System=7;
+141        	else if ROAD_FNC = 99 then Func_System=7;
+142
+143        * Create Census Urban/Rural Categories;
+144        	If ROAD_FNC = . then Census_UR=.;
+145        	else if ROAD_FNC = " " then Census_UR=.;
+146        	else If ROAD_FNC = 1 then Census_UR=1;
+147        	else if ROAD_FNC = 2 then Census_UR=1;
+148        	else if ROAD_FNC = 3 then Census_UR=1;
+149        	else if ROAD_FNC = 4 then Census_UR=1;
+150        	else if ROAD_FNC = 5 then Census_UR=1;
+151        	else if ROAD_FNC = 6 then Census_UR=1;
+152        	else if ROAD_FNC = 9 then Census_UR=1;
+153
+154        	else if ROAD_FNC = 11 then Census_UR=2;
+155        	else if ROAD_FNC = 12 then Census_UR=2;
+156        	else if ROAD_FNC = 13 then Census_UR=2;
+157        	else if ROAD_FNC = 14 then Census_UR=2;
+158        	else if ROAD_FNC = 15 then Census_UR=2;
+159        	else if ROAD_FNC = 16 then Census_UR=2;
+160        	else if ROAD_FNC = 19 then Census_UR=2;
+161        	else if ROAD_FNC = 99 then Census_UR=2;
+162
+163        *Specify Occupant vs. Non-Occupant;
+164        	if per_typ in (5 6 7) then Motorist=0;
+165        	else if per_typ in (1 2 3 9) then Motorist=1;
+166
+167        *Specify Functional Class;
+168        	if Func_System=7 then Func_System=.;
+169        	else if Func_System in (4 5 9) then Func_System=10;
+170        	else if Func_System in (2 8) then Func_System=11;
+171        *Specify Vehicle Body;
+172
+173        	IF BODY_TYP IN (1:11,17) THEN BODY=1;  /* PASSENGER CARS */
+174          /* LIGHT TRUCKS AND VANS */
+175          ELSE IF BODY_TYP IN (14,15,16,19,20,21,22,24,25,28,29,30,31,32,33,34,
+176            39,40,41,45,48,49) OR (BODY_TYP=79 AND TOW_VEH IN (0,9)) THEN DO;
+177
+178            IF 30<=BODY_TYP<=39 THEN BODY=2;  /* PICKUP, 34 NEW IN 2017 */
+179            ELSE IF 14<=BODY_TYP<=19 THEN BODY=3;  /* SUV */
+180
+181            ELSE IF BODY_TYP IN (20,21,22,24,25,28,29) THEN BODY=4;  /* VAN */
+182            ELSE BODY=5;  /* OTHER/UNKNOWN LIGHT TRUCK */
+183          END;
+184          ELSE IF BODY_TYP IN (60,61,62,63,64,66,67,71,72,78) OR
+185            (BODY_TYP=79 AND (1<=TOW_VEH<=4)) THEN BODY=6;  /* LARGE TRUCKS */
+186          ELSE IF BODY_TYP IN (80:89) THEN BODY=7;  /* MOTORCYCLES, 84-87 NEW IN  2017 */
+187          ELSE IF BODY_TYP IN (50,51,52,55,58,59) THEN BODY=8;  /* BUSES, 55 NEW IN 2011 */
+188          /* OTHER UNKNOWN VEHICLES */
+189          ELSE IF BODY_TYP IN (12,13,23,42,65,73,90,91,92,93,94,95,96,97,98,99) THEN BODY=9; /* 98 NEW IN 2010; 95 IN 2012; 96 NEW IN 2017 */
+190          ELSE IF BODY_TYP=. THEN BODY=.;  /* MISSING, NO MATCHING STRIKING VEHICLE*/
+191
+192          If Body in (2 3 4 5) then body=11;
+193          else if body=6 then body=12;
+194          else if body in (7 8) then body=.; /*originally 7= Motorcycle and 8=Bus, but delete for analysis purposes*/
+195          else if body=9 then body=.;
+196        *Cleaning Sex;
+197          if sex in (8 9) then Sex=.;
+198
+199          if Trav_SP=99 then Trav_SP=.;
+200
+201        *Label Speeding Limit;
+202        	label SPD_LIM="Recorded Speed Limit";
+203
+204        	If RCAT = . then POC=.;
+205        	else if RCAT = 8 then POC=.;
+206        	else If RCAT = 1 then POC=0; *White race;
+207        	else POC=1; *People of color;
+208
+209        	If LGT_COND=1 then LIGHT=1;
+210        	ELSE IF LGT_COND=2 THEN LIGHT=2;
+211        	ELSE IF LGT_COND=3 THEN LIGHT=3;
+212        	ELSE LIGHT =.;
+213
+214        */Creating outcome variable for study, measuring risk for POC non-motorist, compared to white non-motorist/*;
+215        	IF POC=0 AND MOTORIST=0 THEN OUTCOME=1; */WHITE NON-MOTORIST/*;
+216        	ELSE IF POC=1 AND MOTORIST=0 THEN OUTCOME=2; */POC NON-MOTORIST/*;
+217        	ELSE OUTCOME=.;
+218
+219        	IF POC=0 AND MOTORIST=1 THEN DEPENDENT=1; */WHITE MOTORIST/*;
+220        	ELSE IF POC=1 AND MOTORIST=1 THEN DEPENDENT=2; */POC MOTORIST/*;
+221        	ELSE DEPENDENT=.;
+222
+223        	IF HRACE IN (2 9) THEN MINORITY=.;  /* White, Non-Hispanic */
+224        	ELSE IF HRACE IN (1) THEN MINORITY=0; /* Hispanic*/
+225        	ELSE IF HRACE IN (3) THEN MINORITY=1; /* Black, Non-Hispanic */
+226         	ELSE IF HRACE IN (4) THEN MINORITY=2; /* American Indian, Non-Hispanic/Unknown */
+227        	ELSE IF HRACE IN (5 6) THEN MINORITY=3; /* Asian/Pacific Islander, Non-Hispanic/Unknown */
+228        	ELSE IF HRACE IN (7 8 9)THEN MINORITY=4; /*Other*/
+229
+230        Run;
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+      125:20   145:21
+
+NOTE: There were 100 observations read from the data set OUT.PED_FATS.
+NOTE: The data set WORK.TRAFFIC_FATS has 100 observations and 23 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+231
+232        DATA Traffic_Fats_1;
+233        	SET Traffic_Fats;
+234
+235        	IF OUTCOME=. THEN DELETE;
+236        RUN;
+
+NOTE: There were 100 observations read from the data set WORK.TRAFFIC_FATS.
+NOTE: The data set WORK.TRAFFIC_FATS_1 has 77 observations and 23 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+237
+238        Proc format;
+239
+240        Value POC_fmt
+241        	0 = "White"
+242        	1 = "POC";
+243
+244        Value Func_fmt
+245        	. = 'Missing'
+246        	1 = 'Principal Arterial: Interstate'
+247        	2 = 'Other Principal Arterials'
+248        	3 = 'Minor Arterial'
+249        	4 = 'Major Collector'
+250        	5 = 'Minor Collector'
+251        	6 = 'Local Road or Street'
+252        	7 = 'Unknown'
+253        	8 = 'Principal Arterial-Other Freeways or Expressways'
+254        	9 = 'Non-specified Collector'
+255        	10= 'Collector'
+256        	11= 'Principal Arterial: Non-Interstate';
+257
+258        Value Census_UR_fmt
+259        	. = 'Missing'
+260        	1 = 'Rural'
+261        	2 = 'Urban';
+262
+263        Value Motorist_fmt
+264        	0 = 'Non-Motorist'
+265        	1 = 'Motorist';
+266
+267        Value Bodyfmt
+268        	1='Passanger Car'
+269        	11= 'Light Truck'
+270        	12='Large Truck'
+271        	13= 'Motorcycle or Bus';
+272
+273        VALUE LIGHT_FMT
+274        	1 = "Daylight"
+275        	2 = "Dark, NO Lighting Available"
+276        	3 = "Dark, Lighting Available";
+277
+278        VALUE OUTCOME_FMT
+279        	1 = "White Non-Motorist"
+280        	2 = "POC Non-Motorist";
+281
+282        VALUE DEPENDENT_FMT
+283        	1 = "White Motorist"
+284        	2 = "POC Motorist";
+285
+286        VALUE MINORITY_FMT
+287        	0 = "Hispanic"
+288        	1 = "Black, Non-Hispanic"
+289        	2 = "American Indian, Non-Hispanic/Unknown"
+290        	3 = "Asian/Pacific Islander, Non-Hispanic/Unknown"
+291        	4 = "Other";
+292
+293        Run;
+NOTE: Format POC_FMT has been output.
+NOTE: Format FUNC_FMT has been output.
+NOTE: Format CENSUS_UR_FMT has been output.
+NOTE: Format MOTORIST_FMT has been output.
+NOTE: Format BODYFMT has been output.
+NOTE: Format LIGHT_FMT has been output.
+NOTE: Format OUTCOME_FMT has been output.
+NOTE: Format DEPENDENT_FMT has been output.
+NOTE: Format MINORITY_FMT has been output.
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+294        *
+295        *
+296        *
+297        *
+298        *
+299        ***** D E S C R I P T I V E 		S T A T I S T I C S *******
+300        *
+301        *
+302        *
+303        *
+304        *Assess distribution of age;
+305        Proc univariate data=Traffic_Fats;
+306        var Age;
+307        Histogram/Normal;
+308        Run;
+NOTE: There were 100 observations read from the data set WORK.TRAFFIC_FATS.
+NOTE: PROCEDURE UNIVARIATE used (Total process time):
+      real time           0.14 seconds
+      cpu time            0.12 seconds
+      
+
+309
+310        *Assess Means;
+311        Proc means mean std median data=Traffic_Fats;
+312        var AGE ALC_RES SPD_LIM TRAV_SP;
+313        Run;
+NOTE: There were 100 observations read from the data set WORK.TRAFFIC_FATS.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+314
+315        * Know that Alcohol Results need to be a percentage. So 98 = 0.098% BAC;
+316        Proc Print data=Traffic_Fats;
+317        var ALC_RES;
+318        where ALC_RES=98;
+319        Run;
+NOTE: No observations were selected from data set WORK.TRAFFIC_FATS.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+320
+321        Proc contents data=Traffic_Fats;
+322        run;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+323
+324        *Look at frequencies of categorical variables
+325        *Recognized that Census Rural/Urban are not available for years 2015-2017 ;
+326
+327        *Assessing Year of fatal crashes;
+328        Title "Summary statistics for Occupant and Non-Occupant Fatalities in the US, 2001-2017";
+329        Proc freq data=Traffic_Fats;
+330        Tables Year;
+331        Run;
+NOTE: There were 100 observations read from the data set WORK.TRAFFIC_FATS.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+332
+333        Proc sort data=Traffic_Fats;
+334        	by Motorist;
+335        Run;
+NOTE: There were 100 observations read from the data set WORK.TRAFFIC_FATS.
+NOTE: The data set WORK.TRAFFIC_FATS has 100 observations and 23 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+336
+337        Title "Summary statistics for Occupant and Non-Occupant Fatalities in the US, 2001-2017";
+338        Proc freq data=Traffic_Fats;
+339        Tables Year;
+340        By Motorist;
+341        format Motorist Motorist_fmt.;
+342        Run;
+NOTE: There were 100 observations read from the data set WORK.TRAFFIC_FATS.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+343
+344        Proc sort data=Traffic_Fats;
+345        	by POC;
+346        Run;
+NOTE: There were 100 observations read from the data set WORK.TRAFFIC_FATS.
+NOTE: The data set WORK.TRAFFIC_FATS has 100 observations and 23 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+347        Title "Summary statistics for Occupant and Non-Occupant Fatalities, by Race in the US, 2001-2017";
+348        Proc freq data=Traffic_Fats;
+349        Tables Year;
+350        By POC;
+351        where Motorist=0;
+352        format POC POC_fmt. Motorist Motorist_fmt.;
+353        Run;
+NOTE: There were 80 observations read from the data set WORK.TRAFFIC_FATS.
+      WHERE Motorist=0;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+354
+355        *Assessing Person Type involved in fatal crash;
+356        Proc freq data=Traffic_Fats;
+357        	tables per_typ;
+358        	format per_typ perfmt.;
+359        Run;
+NOTE: There were 100 observations read from the data set WORK.TRAFFIC_FATS.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+360
+361        *Assessing 'grouped' Person Type involved in fatal crash;
+362        Proc freq data=Traffic_Fats;
+363        	tables Motorist;
+364        	format Motorist Motorist_fmt.;
+365        Run;
+NOTE: There were 100 observations read from the data set WORK.TRAFFIC_FATS.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+366
+367        *Assessing Sex of person involved in fatal crash;
+368        Proc freq data=Traffic_Fats;
+369        Tables Sex;
+370        Run;
+NOTE: There were 100 observations read from the data set WORK.TRAFFIC_FATS.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+371
+372        *Assessing hispanic race of person involved in fatal crash;
+373        Proc freq data=Traffic_Fats;
+374        Tables HRACE;
+375        format hrace HRACEFMT.;
+376        Run;
+NOTE: There were 100 observations read from the data set WORK.TRAFFIC_FATS.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+377
+378        *Assessing Race of person involved in fatal crash;
+379        Proc freq data=Traffic_Fats;
+380        Tables RCAT;
+381        format RCAT racefmt.;
+382        Run;
+NOTE: There were 100 observations read from the data set WORK.TRAFFIC_FATS.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+383
+384        *Assessing 'grouped' race of person involved in fatal crash;
+385        Proc freq data=Traffic_Fats;
+386        Tables POC;
+387        FORMAT POC POC_fmt.;
+388        Run;
+NOTE: There were 100 observations read from the data set WORK.TRAFFIC_FATS.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+389
+390        Proc freq data=Traffic_Fats;
+391        Tables Census_UR ;
+392        FORMAT Census_UR Census_UR_fmt.;
+393        Run;
+NOTE: There were 100 observations read from the data set WORK.TRAFFIC_FATS.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+394
+395        Proc freq data=Traffic_Fats;
+396        Tables BODY_TYP ;
+397        Run;
+NOTE: There were 100 observations read from the data set WORK.TRAFFIC_FATS.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+398
+399        Proc freq data=Traffic_Fats;
+400        Tables Func_System;
+401        FORMAT Func_System Func_fmt. ;
+402        Run;
+NOTE: There were 100 observations read from the data set WORK.TRAFFIC_FATS.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+403
+404        Proc freq data=Traffic_Fats;
+405        Tables LGT_COND;
+406        Run;
+NOTE: There were 100 observations read from the data set WORK.TRAFFIC_FATS.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+407
+408        Proc Freq data = Traffic_Fats;
+409        	tables Light;
+410        	format Light Light_fmt.;
+411        Run;
+NOTE: There were 100 observations read from the data set WORK.TRAFFIC_FATS.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+412
+413        Proc freq data=Traffic_Fats;
+414        Tables WEATHER;
+415        Run;
+NOTE: There were 100 observations read from the data set WORK.TRAFFIC_FATS.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+416
+417        PROC FREQ DATA= Traffic_Fats;
+418        	TABLES OUTCOME;
+419        	FORMAT OUTCOME OUTCOME_FMT.;
+420        RUN;
+NOTE: There were 100 observations read from the data set WORK.TRAFFIC_FATS.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+421
+422        PROC FREQ DATA= Traffic_Fats;
+423        	TABLES DEPENDENT;
+424        	FORMAT DEPENDENT DEPENDENT_FMT.;
+425        RUN;
+NOTE: There were 100 observations read from the data set WORK.TRAFFIC_FATS.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+426
+427        PROC FREQ DATA= Traffic_Fats;
+428        	TABLES MINORITY;
+429        	FORMAT MINORITY MINORITY_FMT.;
+430        RUN;
+NOTE: There were 100 observations read from the data set WORK.TRAFFIC_FATS.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+431
+432        ** Exploratory Analysis**;
+433
+434        Proc sort data=Traffic_Fats;
+435        	By POC;
+436        Run;
+NOTE: There were 100 observations read from the data set WORK.TRAFFIC_FATS.
+NOTE: The data set WORK.TRAFFIC_FATS has 100 observations and 23 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+437
+438        *** Visualize Exploration ;
+439        proc sgplot data=Traffic_Fats;
+440        	scatter x=Year y=AGE;
+441        run;
+NOTE: Listing image output written to ./ods_output/sgplot.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.10 seconds
+      cpu time            0.10 seconds
+      
+
+442
+443        * Explore bi-variate analysis via chi-square test;
+444
+445        Proc freq data=Traffic_Fats;
+446        	tables POC*Motorist/chisq;
+447        	format POC POC_fmt. Motorist Motorist_fmt.;
+448        Run;
+NOTE: There were 100 observations read from the data set WORK.TRAFFIC_FATS.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+449
+450        Proc freq data=Traffic_Fats;
+451        	tables POC*Func_System/chisq;
+452        	format POC POC_fmt. Func_System Func_fmt.;
+453        Run;
+NOTE: There were 100 observations read from the data set WORK.TRAFFIC_FATS.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+454
+455        Proc freq data=Traffic_Fats;
+456        	tables POC*Census_UR/chisq;
+457        	format POC POC_fmt. Census_UR Census_UR_fmt.;
+458        Run;
+NOTE: There were 100 observations read from the data set WORK.TRAFFIC_FATS.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+459
+460        Proc freq data=Traffic_Fats;
+461        	tables POC*Year/chisq;
+462        	format POC POC_fmt.;
+463        Run;
+NOTE: There were 100 observations read from the data set WORK.TRAFFIC_FATS.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+464
+465        Proc freq data=Traffic_Fats;
+466        	tables Motorist*Year/chisq;
+467        	format Motorist Motorist_fmt.;
+468        Run;
+NOTE: There were 100 observations read from the data set WORK.TRAFFIC_FATS.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+469
+470        Proc sort data=Traffic_Fats;
+471        	by POC;
+472        Run;
+NOTE: There were 100 observations read from the data set WORK.TRAFFIC_FATS.
+NOTE: The data set WORK.TRAFFIC_FATS has 100 observations and 23 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+473
+474        Proc freq data=Traffic_Fats;
+475        	tables Census_UR Func_System Light Sex;
+476        	by POC;
+477        	Where Motorist=0;
+478        	format Census_UR Census_UR_fmt. Func_System Func_fmt. Light Light_fmt. POC POC_fmt. Motorist Motorist_fmt.;
+479        Run;
+NOTE: There were 80 observations read from the data set WORK.TRAFFIC_FATS.
+      WHERE Motorist=0;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+480
+481        Proc sort data=Traffic_Fats;
+482        	by Motorist;
+483        Run;
+NOTE: There were 100 observations read from the data set WORK.TRAFFIC_FATS.
+NOTE: The data set WORK.TRAFFIC_FATS has 100 observations and 23 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+484
+485        Proc freq data=Traffic_Fats;
+486        	tables Year;
+487        	by Motorist;
+488        	format Motorist Motorist_fmt.;
+489        Run;
+NOTE: There were 100 observations read from the data set WORK.TRAFFIC_FATS.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+490
+491        Proc means mean data=Traffic_Fats;
+492        	var age;
+493        	by POC;
+494        	Where Motorist=0;
+495        format POC POC_fmt. ;
+496        Run;
+NOTE: There were 80 observations read from the data set WORK.TRAFFIC_FATS.
+      WHERE Motorist=0;
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+497
+498
+499
+500        */Visualize this data/;
+501
+502        Title "Trends of People of Color Fatalities per Year";
+503        proc sgplot data=Traffic_Fats;
+504        	VBAR Year/group=POC;
+505        	format POC POC_fmt.;
+506        	where POC=1;
+507        Run;
+NOTE: Listing image output written to ./ods_output/sgplot1.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.11 seconds
+      cpu time            0.11 seconds
+      
+
+508
+509
+510
+511        *Logit Model predicting Non-motorist fatalities risks, BY RACE.;
+512        title 'Stepwise Regression on Traffic Fatality Data';
+513        proc logistic data= Traffic_Fats descending;
+514        class OUTCOME (ref="White Non-Motorist") Census_UR (ref="Rural")Func_System (ref="Principal Arterial: Non-Interstate") Body (ref='Passanger Car') Sex (ref='Male')
+515        	  Light (ref="Daylight")/param=glm;
+516        model OUTCOME = Age Sex Census_UR Func_System TRAV_SP Light Year Census_UR*Func_System Age*TRAV_SP
+517        / firth lackfit;
+518        oddsratio AGE;
+519        oddsratio sex;
+520        oddsratio Census_UR;
+521        oddsratio Func_System;
+522        oddsratio TRAV_SP;
+523        oddsratio Light;
+524        oddsratio Year;
+525        format OUTCOME OUTCOME_FMT. Census_UR Census_UR_fmt. Func_System Func_fmt. Body Bodyfmt.  Light  Light_fmt.;
+526        store logit_model;
+527        output out = Racial_NMF pred= PredPOC_NMF;
+528        ods output OddsRatiosWald= ORPlot;
+529        run;
+NOTE: The data set WORK.RACIAL_NMF has 100 observations and 25 variables.
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.25 seconds
+      cpu time            0.25 seconds
+      
+
+530
+531
+532        *Visualization of Odds Ratio;
+533
+534        proc logistic plots=oddsratio(logbase=10) /* specify log scale */
+535
+536        data= Traffic_Fats descending;
+537        class OUTCOME (ref="White Non-Motorist") Census_UR (ref="Rural")Func_System (ref="Principal Arterial: Non-Interstate") Body (ref='Passanger Car') Sex (ref='Male')
+538        	  Light (ref="Daylight")/param=glm;
+539        model OUTCOME = Age Sex Census_UR Func_System TRAV_SP Light Year Census_UR*Func_System Age*TRAV_SP
+540        / firth lackfit;
+541        oddsratio AGE;
+542        oddsratio sex;
+543        oddsratio Census_UR;
+544        oddsratio Func_System;
+545        oddsratio TRAV_SP;
+546        oddsratio Light;
+547        oddsratio Year;
+548        format OUTCOME OUTCOME_FMT. Census_UR Census_UR_fmt. Func_System Func_fmt. Body Bodyfmt.  Light  Light_fmt.;
+549        store logit_model;
+550        output out = Racial_NMF pred= PredPOC_NMF;
+551        ods output OddsRatiosWald= ORPlot2;
+552        run;
+NOTE: Deleting WORK.LOGIT_MODEL (memtype=DATA).
+NOTE: The data set WORK.RACIAL_NMF has 100 observations and 25 variables.
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.53 seconds
+      cpu time            0.54 seconds
+      
+
+553
+554        title "Odds Ratios with 95% Wald Confidence Limits";
+555        proc sgplot data=ORPlot2 noautolegend;
+556           scatter y=Effect x=OddsRatioEst / xerrorlower=LowerCL xerrorupper=UpperCL
+557                   markerattrs=(symbol=diamondfilled);
+558           refline 1 / axis=x;
+559           xaxis grid type=log label="Odds Ratio (log scale 10)";  /* specify log scale */
+560           yaxis grid display=(nolabel) discreteorder=data reverse;
+561        run;
+NOTE: Listing image output written to ./ods_output/sgplot2.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.35 seconds
+      cpu time            0.35 seconds
+      
+
+562
+563        *Visualize this model;
+564        ods graphics  / width=8in height=6in border=off;
+NOTE: ODS Graphics is ON (width=8in, height=6in, format=SVG).
+565        proc plm source = logit_model;
+566          effectplot fit (x=TRAV_SP plotby=LIGHT);
+567          title "Prediction of POC Non-Motorist Fatality Rates, Function of AGE, given Func_System.";
+568        run;
+NOTE: PROC PLM: loaded 4 fit statistic(s) from item store.
+NOTE: PROCEDURE PLM used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+569        ods graphics off;
+NOTE: ODS Graphics is OFF.
+570
+571
+572
+573        *** Visualize predicted values. ;
+574        proc sort data=Racial_NMF;
+575        	by Census_UR;
+576        Run;
+NOTE: There were 100 observations read from the data set WORK.RACIAL_NMF.
+NOTE: The data set WORK.RACIAL_NMF has 100 observations and 25 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+577        proc sgplot data=Racial_NMF;
+578        	scatter x=Year y=PredPOC_NMF;
+579        	by Census_UR;
+580        run;
+NOTE: Listing image output written to ./ods_output/sgplot3.svg.
+NOTE: Listing image output written to ./ods_output/sgplot4.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.17 seconds
+      cpu time            0.17 seconds
+      
+
+581
+582
+583        *Visualize predictions with 95% CI;
+584
+585        proc sgplot data=Racial_NMF;
+586         pbspline x= Year
+587         y=PredPOC_NMF/group=Outcome
+588         CLM alpha=0.05 NKNOTS=20 NOLEGCLM;
+589         xaxis grid;
+590         yaxis grid;
+591         title Predicted Non-Motorist Fatality Incidence, as a Function of Year and Race;
+592        run;
+NOTE: Listing image output written to ./ods_output/sgplot5.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.15 seconds
+      cpu time            0.15 seconds
+      
+
+Tight layout not applied. tight_layout cannot make Axes width small enough to accommodate all Axes decorations
